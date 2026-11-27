@@ -1,159 +1,95 @@
 <!DOCTYPE html>
-
 <html lang="fr">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Programmation festivals Tape l'étape — Août 2026 → FLIP 2027</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programmation festivals Tape l'étape</title>
 <style>
-  :root {
-    --navy: #1f2a44;
-    --navy-light: #2c3a5e;
-    --accent: #d3495e;
-    --bg: #f7f8fb;
-    --card: #ffffff;
-    --border: #e2e5ee;
-    --text: #23263a;
-    --muted: #6b7080;
-    --stripe: #f4f6fb;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  header {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-    color: #fff;
-    padding: 40px 24px 32px;
-  }
-  header .wrap { max-width: 1180px; margin: 0 auto; }
-  header h1 { margin: 0 0 6px; font-size: 1.7rem; font-weight: 700; }
-  header p.sub { margin: 0 0 14px; font-size: 1rem; color: #cfd6ea; }
-  header p.desc { margin: 0; font-size: 0.92rem; color: #b9c1dc; max-width: 900px; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  main { padding: 28px 0 60px; }
-
-  .legend {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    margin: 20px 0 8px;
-  }
-  .badge {
-    display: inline-block; padding: 4px 10px; border-radius: 999px;
-    font-size: 0.78rem; font-weight: 600;
-  }
-  .badge.confirme { background: #dff3e6; color: #1f7a45; }
-  .badge.contact { background: #fff2d9; color: #92610a; }
-  .badge.prospecter { background: #e8ebf5; color: #3a4266; }
-
-  h2 {
-    font-size: 1.15rem; color: var(--navy); margin: 34px 0 12px;
-    padding-bottom: 6px; border-bottom: 2px solid var(--border);
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(20, 25, 50, 0.05);
-  }
-
-  .table-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 0.86rem; }
-  thead th {
-    background: var(--navy);
-    color: #fff;
-    text-align: left;
-    padding: 11px 12px;
-    font-weight: 600;
-    font-size: 0.8rem;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    position: sticky;
-    top: 0;
-  }
-  tbody td {
-    padding: 12px 12px;
-    border-top: 1px solid var(--border);
-    vertical-align: top;
-  }
-  tbody tr:nth-child(even) { background: var(--stripe); }
-  tbody tr:hover { background: #eef1fa; }
-  td.festival { font-weight: 700; color: var(--navy); }
-  td.lieu { white-space: nowrap; }
-  td.distance { white-space: nowrap; color: var(--muted); }
-  td.statut { color: #3a3f52; }
-  .tag {
-    display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px;
-    font-size: 0.72rem; font-weight: 600;
-  }
-  .tag.confirme { background: #dff3e6; color: #1f7a45; }
-  .tag.attente { background: #fff2d9; color: #92610a; }
-  .tag.prospecter { background: #e8ebf5; color: #3a4266; }
-  .tag.basse { background: #f6e3e0; color: #a3402c; }
-
-  .hors-periode td.festival { color: #6b6f76; }
-  .hors-periode thead th { background: #6b6f76; }
-
-  ul.notes, ul.sources { margin: 0; padding-left: 20px; }
-  ul.notes li { margin-bottom: 8px; font-size: 0.92rem; }
-  ul.sources li { margin-bottom: 6px; font-size: 0.82rem; color: var(--muted); }
-
-  footer {
-    max-width: 1180px; margin: 0 auto; padding: 0 24px 40px;
-    font-size: 0.78rem; color: var(--muted);
-  }
-
-  @media (max-width: 900px) {
-    table { min-width: 0; }
-    table, thead, tbody, th, td, tr { display: block; }
-    thead tr { position: absolute; top: -9999px; left: -9999px; }
-    tbody tr {
-      border-top: 1px solid var(--border);
-      padding: 12px 14px;
-    }
-    tbody tr:first-child { border-top: none; }
-    tbody td {
-      border: none; padding: 4px 0;
-    }
-    tbody td::before {
-      content: attr(data-label);
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    td.festival { font-size: 1rem; }
-    td.avail-cell { display: flex; align-items: center; gap: 8px; }
-    td.avail-cell::before { margin-bottom: 0; }
-  }
-
-  th.avail-col { width: 70px; text-align: center; }
-  td.avail-cell { text-align: center; }
-  .avail-check { display: inline-flex; cursor: pointer; }
-  .avail-check input[type="checkbox"] {
-    width: 19px; height: 19px; cursor: pointer; accent-color: var(--navy);
-  }
-
-  .avail-panel p {
-    margin: 0 0 14px; font-size: 0.9rem; color: #3a3f52; max-width: 780px;
-  }
-  .save-btn {
-    background: var(--navy); color: #fff; border: none; padding: 10px 20px;
-    border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
-  }
-  .save-btn:hover { background: var(--navy-light); }
-  .save-status { margin-top: 12px; font-size: 0.85rem; color: var(--muted); min-height: 1.2em; }
+:root {
+  --navy: #1f2a44; --navy-light: #2c3a5e; --bg: #f7f8fb; --card: #ffffff;
+  --border: #e2e5ee; --text: #23263a; --muted: #6b7080; --stripe: #f4f6fb;
+  --ok: #1f7a45; --past-bg: #f0f1f5; --past-text: #767a86;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5; }
+header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: #fff; padding: 36px 0 30px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header h1 { margin: 0 0 6px; font-size: 1.7rem; font-weight: 700; text-wrap: balance; }
+header p.sub { margin: 0 0 12px; font-size: 1rem; color: #cfd6ea; }
+header p.desc { margin: 0; font-size: 0.92rem; color: #b9c1dc; max-width: 880px; }
+main { padding-block: 24px 56px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge.confirme { background: #dff3e6; color: #1f7a45; }
+.badge.contact { background: #fff2d9; color: #92610a; }
+.badge.prospecter { background: #e8ebf5; color: #3a4266; }
+.badge.passe { background: #dde0ea; color: #565b6b; }
+h2 { font-size: 1.15rem; color: var(--navy); margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(20,25,50,0.05); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.86rem; }
+thead th { background: var(--navy); color: #fff; text-align: left; padding: 11px 12px; font-weight: 600;
+  font-size: 0.8rem; letter-spacing: 0.02em; text-transform: uppercase; }
+tbody td { padding: 12px; border-top: 1px solid var(--border); vertical-align: top; overflow-wrap: break-word; }
+tbody tr:nth-child(even) { background: var(--stripe); }
+tbody tr:hover { background: #eef1fa; }
+td.festival { font-weight: 700; color: var(--navy); }
+td.distance { color: var(--muted); }
+td.statut { color: #3a3f52; }
+.d-ok { color: var(--ok); font-weight: 600; }
+.d-note { color: #8a8fa3; }
+.warn { color: #a3402c; }
+.mail { user-select: all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; background: #eef1fa; padding: 1px 4px; border-radius: 4px; }
+.tag { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+.tag.confirme { background: #dff3e6; color: #1f7a45; }
+.tag.attente { background: #fff2d9; color: #92610a; }
+.tag.prospecter { background: #e8ebf5; color: #3a4266; }
+.tag.basse { background: #f6e3e0; color: #a3402c; }
+.tag.gris { background: #dde0ea; color: #565b6b; }
+.secondary thead th { background: #6b6f76; }
+.secondary td.festival { color: #4b4f5c; }
+tr.past-row, tr.past-row:nth-child(even) { background: var(--past-bg); }
+tr.past-row:hover { background: #e7e9f0; }
+tr.past-row td, tr.past-row td.festival, tr.past-row td.statut { color: var(--past-text); }
+tr.past-row td.festival::after { content: "Passé"; display: inline-block; margin-left: 8px; padding: 1px 8px;
+  border-radius: 999px; font-size: 0.68rem; font-weight: 700; background: #dde0ea; color: #565b6b;
+  vertical-align: middle; text-transform: uppercase; letter-spacing: 0.02em; }
+tr.past-row .d-ok, tr.past-row .d-note { color: var(--past-text); }
+th.avail-col { text-align: center; letter-spacing: 0; font-size: 0.66rem; padding-left: 4px; padding-right: 4px; }
+td.avail-cell { text-align: center; }
+.avail-check { display: inline-flex; cursor: pointer; }
+.avail-check input { width: 19px; height: 19px; cursor: pointer; accent-color: var(--navy); }
+.avail-check input:focus-visible { outline: 2px solid var(--navy-light); outline-offset: 2px; }
+.avail-panel { padding: 20px 24px; }
+.avail-panel p { margin: 0 0 14px; font-size: 0.9rem; color: #3a3f52; max-width: 780px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.save-btn { background: var(--navy); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.save-btn:hover { background: var(--navy-light); }
+.save-btn.secondary-btn { background: #e8ebf5; color: var(--navy); }
+.save-btn:focus-visible { outline: 2px solid var(--navy-light); outline-offset: 2px; }
+.recap { margin-top: 14px; }
+.recap textarea { width: 100%; min-height: 140px; font: 0.82rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: #fbfcfe; }
+.save-status { margin-top: 10px; font-size: 0.85rem; color: var(--muted); min-height: 1.2em; }
+ul.notes, ul.sources { margin: 0; padding-left: 20px; }
+ul.notes li { margin-bottom: 8px; font-size: 0.92rem; max-width: 900px; }
+ul.sources li { margin-bottom: 6px; font-size: 0.82rem; color: var(--muted); }
+footer { padding-block: 0 40px; font-size: 0.78rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  table { table-layout: auto; }
+  table, thead, tbody, th, td, tr { display: block; }
+  thead tr { position: absolute; top: -9999px; left: -9999px; }
+  colgroup { display: none; }
+  tbody tr { border-top: 1px solid var(--border); padding: 12px 14px; }
+  tbody tr:first-child { border-top: none; }
+  tbody td { border: none; padding: 4px 0; }
+  tbody td::before { content: attr(data-label); display: block; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  td.festival { font-size: 1rem; }
+  td.avail-cell { display: flex; align-items: center; gap: 8px; text-align: left; }
+  td.avail-cell::before { margin-bottom: 0; }
+}
 </style>
 </head>
 <body>
@@ -161,277 +97,129 @@
 <div class="wrap">
 <h1>Programmation festivals — Tape l'étape</h1>
 <p class="sub">Août 2026 → FLIP 2027 · Base Lyon / Mâcon</p>
-<p class="desc">Objectif : privilégier les festivals de petite et moyenne taille, qui offrent une meilleure conversion en vente directe que le FLIP (très gros festival gratuit sur 12 jours). Sélection recentrée sur la France ; FIJ Cannes, festivals hors France et Festival A L'ASSO 5 (Nain Geaune) retirés.</p>
+<p class="desc">Objectif : privilégier les festivals de petite et moyenne taille, où l'on vend mieux en direct qu'au FLIP (très gros festival gratuit sur 12 jours). Sélection centrée sur la France.</p>
 </div>
 </header>
 <main class="wrap">
 <div class="legend">
-<span class="badge confirme">Confirmé</span>
-<span class="badge contact">En attente / relance</span>
+<span class="badge confirme">Confirmé / réalisé</span>
+<span class="badge contact">À répondre / à inscrire / à reconfirmer</span>
 <span class="badge prospecter">À prospecter</span>
+<span class="badge passe">Passé</span>
 </div>
 
 <h2>Disponibilités de l'équipe</h2>
-<div class="card avail-panel" style="padding:20px 24px;">
-<p>Cochez, pour chaque festival, les personnes disponibles (Vincent / Florian / Camille) dans le tableau ci-dessous, puis cliquez sur le bouton ci-dessous pour envoyer un récapitulatif par email à l'équipe. Cette page ne sauvegarde rien automatiquement — le bouton ouvre votre client mail avec la liste des disponibilités cochées, prête à envoyer.</p>
-<button id="save-avail-btn" class="save-btn" type="button">💾 Enregistrer les disponibilités</button>
-<div id="save-status" class="save-status"></div>
+<div class="card avail-panel">
+<p>Cochez les personnes disponibles (Vincent, Florian, Camille) pour chaque festival dans le tableau ci-dessous, puis générez le récapitulatif. La page ne sauvegarde rien : le bouton ouvre votre messagerie avec la liste, et affiche aussi le texte pour le copier si elle ne s'ouvre pas. Adresse : <span class="mail">contact@tapeletape.com</span></p>
+<div class="btn-row">
+<button id="save-avail-btn" class="save-btn" type="button">Générer le récapitulatif</button>
+</div>
+<div id="recap" class="recap" hidden>
+<textarea id="recap-text" readonly aria-label="Récapitulatif des disponibilités"></textarea>
+<div class="btn-row" style="margin-top:8px"><button id="copy-recap-btn" class="save-btn secondary-btn" type="button">Copier le texte</button></div>
+</div>
+<div id="save-status" class="save-status" aria-live="polite"></div>
 </div>
 
-<div class="card">
-<div class="table-scroll">
+<h2>Chronologie</h2>
+<div class="card"><div class="table-scroll">
 <table>
-<thead>
-<tr>
-<th>Date</th>
-<th>Festival</th>
-<th>Lieu</th>
-<th>Distance</th>
-<th>Taille</th>
-<th>Statut</th>
-<th class="avail-col">Vincent</th><th class="avail-col">Florian</th><th class="avail-col">Camille</th></tr>
-</thead>
+<colgroup><col style="width:10%"><col style="width:13%"><col style="width:11%"><col style="width:8%"><col style="width:11%"><col style="width:29%"><col style="width:6%"><col style="width:6%"><col style="width:6%"></colgroup>
+<thead><tr><th>Date</th><th>Festival</th><th>Lieu</th><th>Distance</th><th>Taille</th><th>Statut</th><th class="avail-col">Vincent</th><th class="avail-col">Florian</th><th class="avail-col">Camille</th></tr></thead>
 <tbody>
-<tr data-festival="Fête L'Art du Jeu (2e édition) — Sam. 5 sept. 2026" data-row-id="row1">
-<td data-label="Date">Sam. 5 sept. 2026</td>
-<td class="festival" data-label="Festival">Fête L'Art du Jeu (2e édition)</td>
-<td class="lieu" data-label="Lieu">Villefranche-sur-Saône (69)</td>
-<td class="distance" data-label="Distance">~30-45 min</td>
-<td data-label="Taille">Petite, communauté ludique régionale</td>
-<td class="statut" data-label="Statut">Invitation reçue (boutique Ludik) — intérêt confirmé en janvier, relance envoyée en juillet, réponse en attente <span class="tag attente">Relance envoyée</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row1" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row1" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row1" type="checkbox"/></label></td></tr>
-<tr data-festival="Festival des Jeux de Vichy — 13-15 sept. 2026 (Salon Pro uniquement — pas de présence au volet public du 19-20 sept.)" data-row-id="row2">
-<td data-label="Date">13-15 sept. 2026<br/><span style="color:#8a8fa3">(Salon Pro uniquement — pas de présence au volet public du 19-20 sept.)</span></td>
-<td class="festival" data-label="Festival">Festival des Jeux de Vichy</td>
-<td class="lieu" data-label="Lieu">Vichy (03)</td>
-<td class="distance" data-label="Distance">~2h30-3h</td>
-<td data-label="Taille">Moyenne-grande (11 000+ visiteurs, 700+ exposants)</td>
-<td class="statut" data-label="Statut">Stand pro réservé et confirmé (présence les 13-14 sept.) — Prix du Public 2024 avec Tape l'étape. Décision de l'équipe : <strong>présence au Salon Pro uniquement, pas au volet grand public.</strong> <span class="tag confirme">Confirmé (Pro)</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row2" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row2" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row2" type="checkbox"/></label></td></tr>
-<tr data-festival="Oyo Game Fest (2e édition) — Sam. 3 oct. 2026" data-row-id="row3">
-<td data-label="Date">Sam. 3 oct. 2026</td>
-<td class="festival" data-label="Festival">Oyo Game Fest (2e édition)</td>
-<td class="lieu" data-label="Lieu">Oyonnax — Centre Culturel Aragon (01)</td>
-<td class="distance" data-label="Distance">~1h</td>
-<td data-label="Taille">Petite, festival local</td>
-<td class="statut" data-label="Statut">Invitation reçue, présence confirmée (1-2 personnes) <span class="tag confirme">Confirmé</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row3" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row3" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row3" type="checkbox"/></label></td></tr>
-<tr data-festival="Festival de Pouilley-les-Vignes (Comt'est, 5e édition) — 24-25 oct. 2026" data-row-id="row4">
-<td data-label="Date">24-25 oct. 2026</td>
-<td class="festival" data-label="Festival">Festival de Pouilley-les-Vignes (Comt'est, 5e édition)</td>
-<td class="lieu" data-label="Lieu">Doubs (25)</td>
-<td class="distance" data-label="Distance">~2h</td>
-<td data-label="Taille">Petite, gratuit, associatif</td>
-<td class="statut" data-label="Statut">Vente directe possible sur place. Demande de donation reçue initialement — à recontacter pour confirmer les modalités d'exposition <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row4" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row4" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row4" type="checkbox"/></label></td></tr>
-<tr data-festival="Fête vos Jeux — 7-8 nov. 2026 (16e édition, confirmé)" data-row-id="row5">
-<td data-label="Date">7-8 nov. 2026<br/><span style="color:#1f7a45; font-weight:600;">(16e édition, confirmé)</span></td>
-<td class="festival" data-label="Festival">Fête vos Jeux</td>
-<td class="lieu" data-label="Lieu">La Roselière, Montbéliard (25)</td>
-<td class="distance" data-label="Distance">~2h30-3h</td>
-<td data-label="Taille">Moyenne (~6000 visiteurs, 250 tables, plusieurs dizaines d'éditeurs)</td>
-<td class="statut" data-label="Statut">Pôle éditeurs : Sébastien Aubert / Rosalie Thomain, contact-editeurs@fete-vos-jeux.fr (conditions/tarifs à demander directement) <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row5" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row5" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row5" type="checkbox"/></label></td></tr>
-<tr data-festival="Salon du Jeu — Dijon — 17 janv. 2027 (1ère édition)" data-row-id="row6">
-<td data-label="Date">17 janv. 2027<br/><span style="color:#1f7a45; font-weight:600;">(1ère édition)</span></td>
-<td class="festival" data-label="Festival">Salon du Jeu — Dijon</td>
-<td class="lieu" data-label="Lieu">Centre Troussel, Sennecey-lès-Dijon (21)</td>
-<td class="distance" data-label="Distance">~2h-2h30 (Lyon)<br/>~1h30 (Mâcon)</td>
-<td data-label="Taille">Nouveau, pas de données de fréquentation (1ère édition)</td>
-<td class="statut" data-label="Statut">Inscription exposants : <a href="https://forms.gle/GH1XrPuhEDt7LZMo9" rel="noopener" target="_blank">forms.gle/GH1XrPuhEDt7LZMo9</a> <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row6" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row6" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row6" type="checkbox"/></label></td></tr>
-<tr data-festival="Salon du Jeu — Vienne — 31 janv. 2027 (2e édition ; 600 visiteurs en 2025)" data-row-id="row7">
-<td data-label="Date">31 janv. 2027<br/><span style="color:#1f7a45; font-weight:600;">(2e édition ; 600 visiteurs en 2025)</span></td>
-<td class="festival" data-label="Festival">Salon du Jeu — Vienne</td>
-<td class="lieu" data-label="Lieu">Salle des fêtes, Vienne (38)</td>
-<td class="distance" data-label="Distance">~35-45 min</td>
-<td data-label="Taille">Petite (600 visiteurs lors de la 1ère édition)</td>
-<td class="statut" data-label="Statut">Inscription exposants : <a href="https://forms.gle/6pWx6CbH6Bh8ue4H9" rel="noopener" target="_blank">forms.gle/6pWx6CbH6Bh8ue4H9</a> <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row7" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row7" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row7" type="checkbox"/></label></td></tr>
-<tr data-festival="Festival du Jeu — À toi de jouer — ~Fin janv./début fév. 2027 (2026 : 31 janv.-1er fév.)" data-row-id="row8">
-<td data-label="Date">~Fin janv./début fév. 2027<br/><span style="color:#8a8fa3">(2026 : 31 janv.-1er fév.)</span></td>
-<td class="festival" data-label="Festival">Festival du Jeu — À toi de jouer</td>
-<td class="lieu" data-label="Lieu">Caluire-et-Cuire (69)</td>
-<td class="distance" data-label="Distance">~10-15 min</td>
-<td data-label="Taille">Petite, organisée par la ludothèque municipale</td>
-<td class="statut" data-label="Statut">On peut vendre sur place — pas encore de contact (ville-caluire.fr) <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row8" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row8" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row8" type="checkbox"/></label></td></tr>
-<tr data-festival="Salon du Jeu — Chalon-sur-Saône — 4 fév. 2027 (1ère édition)" data-row-id="row9">
-<td data-label="Date">4 fév. 2027<br/><span style="color:#1f7a45; font-weight:600;">(1ère édition)</span></td>
-<td class="festival" data-label="Festival">Salon du Jeu — Chalon-sur-Saône</td>
-<td class="lieu" data-label="Lieu">Espace Brassens, Saint-Rémy (71)</td>
-<td class="distance" data-label="Distance">~1h-1h15 (Lyon)<br/>~40-45 min (Mâcon)</td>
-<td data-label="Taille">Nouveau, pas de données de fréquentation (1ère édition)</td>
-<td class="statut" data-label="Statut">Inscription exposants : <a href="https://forms.gle/gSHGii6sCFP5bjBQ8" rel="noopener" target="_blank">forms.gle/gSHGii6sCFP5bjBQ8</a> <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row9" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row9" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row9" type="checkbox"/></label></td></tr>
-<tr data-festival="Salon du Jeu — Oyonnax (Valexpo) — 21 fév. 2027 (2e édition ; 900 visiteurs en 2025)" data-row-id="row10">
-<td data-label="Date">21 fév. 2027<br/><span style="color:#1f7a45; font-weight:600;">(2e édition ; 900 visiteurs en 2025)</span></td>
-<td class="festival" data-label="Festival">Salon du Jeu — Oyonnax (Valexpo)</td>
-<td class="lieu" data-label="Lieu">Valexpo, Oyonnax (01)</td>
-<td class="distance" data-label="Distance">~1h</td>
-<td data-label="Taille">Petite-moyenne (900 visiteurs lors de la 1ère édition)</td>
-<td class="statut" data-label="Statut">Distinct de l'Oyo Game Fest (Centre Culturel Aragon, octobre) — inscription exposants : <a href="https://forms.gle/gXAJ11DfN5Jg7svZ8" rel="noopener" target="_blank">forms.gle/gXAJ11DfN5Jg7svZ8</a> <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row10" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row10" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row10" type="checkbox"/></label></td></tr>
-<tr data-festival="Salon du Jeu — Lyon Nord — 28 fév. 2027 (1ère édition)" data-row-id="row11">
-<td data-label="Date">28 fév. 2027<br/><span style="color:#1f7a45; font-weight:600;">(1ère édition)</span></td>
-<td class="festival" data-label="Festival">Salon du Jeu — Lyon Nord</td>
-<td class="lieu" data-label="Lieu">Espace Jean Vilar, Neuville-sur-Saône (69)</td>
-<td class="distance" data-label="Distance">~20-25 min</td>
-<td data-label="Taille">Nouveau, pas de données de fréquentation (1ère édition)</td>
-<td class="statut" data-label="Statut">Inscription exposants : <a href="https://forms.gle/bhiyZqmfW3muoMur6" rel="noopener" target="_blank">forms.gle/bhiyZqmfW3muoMur6</a> <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row11" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row11" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row11" type="checkbox"/></label></td></tr>
-<tr data-festival="Place aux Jeux (14e édition en 2026) — ~Avril 2027 (2026 : week-end 25-26 avril, festival sur une semaine)" data-row-id="row12">
-<td data-label="Date">~Avril 2027<br/><span style="color:#8a8fa3">(2026 : week-end 25-26 avril, festival sur une semaine)</span></td>
-<td class="festival" data-label="Festival">Place aux Jeux (14e édition en 2026)</td>
-<td class="lieu" data-label="Lieu">Grenoble (38)</td>
-<td class="distance" data-label="Distance">~1h30</td>
-<td data-label="Taille">Moyenne</td>
-<td class="statut" data-label="Statut">Pas encore de contact (placeauxjeux-grenoble.org) <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row12" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row12" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row12" type="checkbox"/></label></td></tr>
-<tr data-festival="Le Temps des Chimères — Salon du Jeu et de l'Imaginaire — ~Printemps 2027 (dates variables)" data-row-id="row13">
-<td data-label="Date">~Printemps 2027<br/><span style="color:#8a8fa3">(dates variables)</span></td>
-<td class="festival" data-label="Festival">Le Temps des Chimères — Salon du Jeu et de l'Imaginaire</td>
-<td class="lieu" data-label="Lieu">Le Puy-en-Velay (43)</td>
-<td class="distance" data-label="Distance">~2h</td>
-<td data-label="Taille">Petite-moyenne</td>
-<td class="statut" data-label="Statut">Pas encore de contact <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row13" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row13" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row13" type="checkbox"/></label></td></tr>
-<tr data-festival="Sortons Jouer ! — ~Avril 2027 (dates à confirmer)" data-row-id="row14">
-<td data-label="Date">~Avril 2027<br/><span style="color:#8a8fa3">(dates à confirmer)</span></td>
-<td class="festival" data-label="Festival">Sortons Jouer !</td>
-<td class="lieu" data-label="Lieu">Montpellier (34)</td>
-<td class="distance" data-label="Distance">~3h</td>
-<td data-label="Taille">Moyenne, gratuit, familial</td>
-<td class="statut" data-label="Statut">Pas encore de contact <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row14" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row14" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row14" type="checkbox"/></label></td></tr>
-<tr data-festival="Ludinam — ~Début mai 2027 (dates à confirmer)" data-row-id="row15">
-<td data-label="Date">~Début mai 2027<br/><span style="color:#8a8fa3">(dates à confirmer)</span></td>
-<td class="festival" data-label="Festival">Ludinam</td>
-<td class="lieu" data-label="Lieu">Besançon (25)</td>
-<td class="distance" data-label="Distance">~2h</td>
-<td data-label="Taille">Moyenne</td>
-<td class="statut" data-label="Statut">Déjà participé en 2026 — à reconfirmer pour 2027 <span class="tag attente">À reconfirmer</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row15" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row15" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row15" type="checkbox"/></label></td></tr>
-<tr data-festival="Ludilac — 20-23 mai 2027 (confirmé)" data-row-id="row16">
-<td data-label="Date">20-23 mai 2027<br/><span style="color:#1f7a45; font-weight:600;">(confirmé)</span></td>
-<td class="festival" data-label="Festival">Ludilac</td>
-<td class="lieu" data-label="Lieu">Annecy (74) — 9 rue de la Solidarité</td>
-<td class="distance" data-label="Distance">~1h30-2h</td>
-<td data-label="Taille">Petite-moyenne (~2500 visiteurs, 700m² d'espace de jeu)</td>
-<td class="statut" data-label="Statut">Entrée gratuite, festival annuel depuis 2001 — pas encore de contact (forumdesromains.org/ludilac-2026/) <span class="tag prospecter">À prospecter</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row16" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row16" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row16" type="checkbox"/></label></td></tr>
-<tr data-festival="OctoGônes — ~Mai 2027 (dates à confirmer)" data-row-id="row17">
-<td data-label="Date">~Mai 2027<br/><span style="color:#8a8fa3">(dates à confirmer)</span></td>
-<td class="festival" data-label="Festival">OctoGônes</td>
-<td class="lieu" data-label="Lieu">Chassieu (69)</td>
-<td class="distance" data-label="Distance">~20-30 min</td>
-<td data-label="Taille">Grande (équivalent « Gen Con français », en forte croissance)</td>
-<td class="statut" data-label="Statut">Très proche géographiquement mais taille plus importante à évaluer <span class="tag prospecter">À évaluer</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row17" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row17" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row17" type="checkbox"/></label></td></tr>
-<tr data-festival="L'Alchimie du Jeu — ~Mai 2027 (2026 : 8-10 mai, 23e édition ; 2027 à confirmer)" data-row-id="row18">
-<td data-label="Date">~Mai 2027<br/><span style="color:#8a8fa3">(2026 : 8-10 mai, 23e édition ; 2027 à confirmer)</span></td>
-<td class="festival" data-label="Festival">L'Alchimie du Jeu</td>
-<td class="lieu" data-label="Lieu">MEETT — Aussonne, agglo. Toulouse (31)</td>
-<td class="distance" data-label="Distance">~6h</td>
-<td data-label="Taille">Moyenne, en forte croissance (~29 000 visiteurs projetés 2026)</td>
-<td class="statut" data-label="Statut">
-<strong style="color:#a3402c;">Vente directe non autorisée en formule Éditeur</strong> — ventes centralisées via la boutique partenaire Le Passe-Temps.<br/>
-            Formule Éditeur : 180 € HT avant le 31 mars / 220 € HT après + 15 € HT d'inscription, table + 6 chaises, 2 boîtes de jeux à fournir.<br/>
-            Formule TAPAJ : 220 € HT, réservable jusqu'au 15 mars seulement.<br/>
-            Contact : relations.editeurs@alchimiedujeu.fr
-            <span class="tag basse">Pas de vente directe</span>
-</td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row18" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row18" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row18" type="checkbox"/></label></td></tr>
-<tr data-festival="FLIP — Juillet 2027 (2026 : 8-19 juillet)" data-row-id="row19">
-<td data-label="Date">Juillet 2027<br/><span style="color:#8a8fa3">(2026 : 8-19 juillet)</span></td>
-<td class="festival" data-label="Festival">FLIP</td>
-<td class="lieu" data-label="Lieu">Parthenay (79)</td>
-<td class="distance" data-label="Distance">~5h</td>
-<td data-label="Taille">Très grande (festival gratuit 12 jours)</td>
-<td class="statut" data-label="Statut">Réalisé une fois, en 2026 — contact Ronan Bessemoulin (ABI Games) — borne finale, conversion vente plus faible <span class="tag attente">Une seule participation</span></td>
-<td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" data-person="Vincent" data-row-id="row19" type="checkbox"/></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" data-person="Florian" data-row-id="row19" type="checkbox"/></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" data-person="Camille" data-row-id="row19" type="checkbox"/></label></td></tr>
+<tr data-row-id="row6" data-festival="Salon du Jeu — Dijon — 17 janv. 2027"><td data-label="Date">Dim. 17 janv. 2027<br/><span class="d-ok">(1ère édition)</span></td><td class="festival" data-label="Festival">Salon du Jeu — Dijon</td><td data-label="Lieu">Centre Troussel, Sennecey-lès-Dijon (21)</td><td class="distance" data-label="Distance">~2h-2h30 (Lyon)<br/>~1h30 (Mâcon)</td><td data-label="Taille">Nouveau, pas de données de fréquentation</td><td class="statut" data-label="Statut">Inscription exposants : <a href="https://forms.gle/GH1XrPuhEDt7LZMo9" rel="noopener" target="_blank">forms.gle/GH1XrPuhEDt7LZMo9</a> <span class="tag prospecter">À inscrire</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row6-vincent" data-person="Vincent" data-row-id="row6" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row6-florian" data-person="Florian" data-row-id="row6" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row6-camille" data-person="Camille" data-row-id="row6" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row8" data-festival="Festival du Jeu de Caluire-et-Cuire — 23-24 janv. 2027"><td data-label="Date">Sam. 23 - dim. 24 janv. 2027<br/><span class="d-ok">(4e édition, confirmé)</span></td><td class="festival" data-label="Festival">Festival du Jeu de Caluire-et-Cuire</td><td data-label="Lieu">Gymnase Lassagne, Caluire-et-Cuire (69)</td><td class="distance" data-label="Distance">~10-15 min</td><td data-label="Taille">Moyenne (1 850 visiteurs en 2026 ; 2 000-2 500 attendus)</td><td class="statut" data-label="Statut">Festival municipal et familial, public local souvent éloigné du monde du jeu. Nouveau lieu deux fois plus grand et <strong>plus de tables auteurs</strong> cette année ; venue possible le samedi et/ou le dimanche, sur les créneaux de votre choix. Vente sur place possible. <span class="tag attente">À confirmer</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row8-vincent" data-person="Vincent" data-row-id="row8" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row8-florian" data-person="Florian" data-row-id="row8" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row8-camille" data-person="Camille" data-row-id="row8" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row7" data-festival="Salon du Jeu — Vienne — 31 janv. 2027"><td data-label="Date">Dim. 31 janv. 2027<br/><span class="d-ok">(2e édition)</span></td><td class="festival" data-label="Festival">Salon du Jeu — Vienne</td><td data-label="Lieu">Salle des fêtes, Vienne (38)</td><td class="distance" data-label="Distance">~35-45 min</td><td data-label="Taille">Petite (600 visiteurs en 2025)</td><td class="statut" data-label="Statut">Inscription exposants : <a href="https://forms.gle/6pWx6CbH6Bh8ue4H9" rel="noopener" target="_blank">forms.gle/6pWx6CbH6Bh8ue4H9</a> <span class="tag prospecter">À inscrire</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row7-vincent" data-person="Vincent" data-row-id="row7" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row7-florian" data-person="Florian" data-row-id="row7" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row7-camille" data-person="Camille" data-row-id="row7" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row21" data-festival="Les 24h du Jeu — Château de Montseveroux — 13-14 fév. 2027"><td data-label="Date">Sam. 13 - dim. 14 fév. 2027<br/><span class="d-ok">(confirmé)</span></td><td class="festival" data-label="Festival">Les 24h du Jeu — Montseveroux</td><td data-label="Lieu">Château de Montseveroux (38)</td><td class="distance" data-label="Distance">~50 min (Lyon)<br/>~1h45 (Mâcon)</td><td data-label="Taille">Petite, associative (Cercle du Meeple Bleu), 1 ou 2 auteurs invités par an</td><td class="statut" data-label="Statut">Invitation reçue : participation gratuite, <strong>vente directe autorisée</strong>, repas et boisson offerts, présence libre sur les 24h. Répondre à <span class="mail">les24hdujeu.montseveroux@gmail.com</span>. <span class="tag attente">À répondre</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row21-vincent" data-person="Vincent" data-row-id="row21" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row21-florian" data-person="Florian" data-row-id="row21" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row21-camille" data-person="Camille" data-row-id="row21" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row9" data-festival="Geek Collector — Chalon-sur-Saône — 14 fév. 2027"><td data-label="Date">Dim. 14 fév. 2027<br/><span class="d-ok">(1ère édition)</span></td><td class="festival" data-label="Festival">Geek Collector — Chalon-sur-Saône</td><td data-label="Lieu">Espace Brassens, Saint-Rémy (71)</td><td class="distance" data-label="Distance">~1h-1h15 (Lyon)<br/>~40-45 min (Mâcon)</td><td data-label="Taille">Nouveau, pas de données de fréquentation</td><td class="statut" data-label="Statut"><strong>Même week-end que Montseveroux.</strong> Stand payant, 2,50 m de profondeur : 60 € (2 m), 90 € (3 m), 120 € (3 m + angle ouvert, recommandé), jusqu'à 420 € (12 m + 2 angles). Table 1,80 m à 10 €, chaise à 5 €. Bracelets réservés aux personnes actives sur le stand. Inscription : <a href="https://forms.gle/gSHGii6sCFP5bjBQ8" rel="noopener" target="_blank">forms.gle/gSHGii6sCFP5bjBQ8</a> <span class="tag prospecter">À inscrire</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row9-vincent" data-person="Vincent" data-row-id="row9" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row9-florian" data-person="Florian" data-row-id="row9" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row9-camille" data-person="Camille" data-row-id="row9" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row10" data-festival="Salon du Jeu — Oyonnax (Valexpo) — 21 fév. 2027"><td data-label="Date">Dim. 21 fév. 2027<br/><span class="d-ok">(2e édition)</span></td><td class="festival" data-label="Festival">Salon du Jeu — Oyonnax (Valexpo)</td><td data-label="Lieu">Valexpo, Oyonnax (01)</td><td class="distance" data-label="Distance">~1h</td><td data-label="Taille">Petite-moyenne (900 visiteurs en 2025)</td><td class="statut" data-label="Statut">Distinct de l'Oyo Game Fest. Inscription exposants : <a href="https://forms.gle/gXAJ11DfN5Jg7svZ8" rel="noopener" target="_blank">forms.gle/gXAJ11DfN5Jg7svZ8</a> <span class="tag prospecter">À inscrire</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row10-vincent" data-person="Vincent" data-row-id="row10" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row10-florian" data-person="Florian" data-row-id="row10" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row10-camille" data-person="Camille" data-row-id="row10" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row11" data-festival="Salon du Jeu — Lyon Nord — 28 fév. 2027"><td data-label="Date">Dim. 28 fév. 2027<br/><span class="d-ok">(1ère édition)</span></td><td class="festival" data-label="Festival">Salon du Jeu — Lyon Nord</td><td data-label="Lieu">Espace Jean Vilar, Neuville-sur-Saône (69)</td><td class="distance" data-label="Distance">~20-25 min</td><td data-label="Taille">Nouveau, pas de données de fréquentation</td><td class="statut" data-label="Statut">Inscription exposants : <a href="https://forms.gle/bhiyZqmfW3muoMur6" rel="noopener" target="_blank">forms.gle/bhiyZqmfW3muoMur6</a> <span class="tag prospecter">À inscrire</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row11-vincent" data-person="Vincent" data-row-id="row11" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row11-florian" data-person="Florian" data-row-id="row11" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row11-camille" data-person="Camille" data-row-id="row11" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row12" data-festival="Place aux Jeux (Grenoble) — 8-14 mars 2027"><td data-label="Date">Lun. 8 - dim. 14 mars 2027<br/><span class="d-ok">(15e édition, confirmé)</span><br/><span class="d-note">(week-end : sam. 13 - dim. 14 mars)</span></td><td class="festival" data-label="Festival">Place aux Jeux</td><td data-label="Lieu">Grenoble et agglomération ; week-end à la Halle Clémenceau (38)</td><td class="distance" data-label="Distance">~1h30</td><td data-label="Taille">Moyenne</td><td class="statut" data-label="Statut"><strong class="warn">Même week-end que Valence Joue.</strong> Le site ne donne encore rien pour les exposants (inscription, vente directe, tarif) : à demander via la page Contacts de placeauxjeux-grenoble.org. <span class="tag prospecter">À prospecter</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row12-vincent" data-person="Vincent" data-row-id="row12" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row12-florian" data-person="Florian" data-row-id="row12" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row12-camille" data-person="Camille" data-row-id="row12" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row22" data-festival="Valence Joue — 13-14 mars 2027"><td data-label="Date">Sam. 13 - dim. 14 mars 2027<br/><span class="d-ok">(confirmé)</span></td><td class="festival" data-label="Festival">Valence Joue</td><td data-label="Lieu">Halle des sports Chaban-Delmas, Valence (26)</td><td class="distance" data-label="Distance">~1h15 (Lyon)<br/>~2h (Mâcon)</td><td data-label="Taille">Moyenne (2 834 visiteurs et 65 exposants en 2026, 3 000 m²)</td><td class="statut" data-label="Statut">Invitation reçue le 16 oct. : <strong>stand gratuit, vente directe autorisée</strong>, parking exposants. Sam. 14h-minuit, dim. 10h-18h. Inscription : <a href="https://forms.gle/EtVowa7ZYLdf4Cxw7" rel="noopener" target="_blank">forms.gle/EtVowa7ZYLdf4Cxw7</a> (contact : Boris Courtot). <span class="tag attente">À inscrire</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row22-vincent" data-person="Vincent" data-row-id="row22" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row22-florian" data-person="Florian" data-row-id="row22" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row22-camille" data-person="Camille" data-row-id="row22" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row13" data-festival="Le Temps des Chimères — 2-4 avril 2027"><td data-label="Date">Ven. 2 - dim. 4 avril 2027<br/><span class="d-ok">(confirmé)</span></td><td class="festival" data-label="Festival">Le Temps des Chimères — Salon du Jeu et de l&#x27;Imaginaire</td><td data-label="Lieu">Centre Pierre Cardinal, Le Puy-en-Velay (43)</td><td class="distance" data-label="Distance">~2h</td><td data-label="Taille">Petite-moyenne (1 500 m² sur 4 niveaux)</td><td class="statut" data-label="Statut">Pas encore de contact. <span class="tag prospecter">À prospecter</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row13-vincent" data-person="Vincent" data-row-id="row13" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row13-florian" data-person="Florian" data-row-id="row13" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row13-camille" data-person="Camille" data-row-id="row13" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row14" data-festival="Sortons Jouer ! (Montpellier) — avril 2027"><td data-label="Date">Avril 2027<br/><span class="d-note">(au Corum ; dates pas encore officialisées)</span></td><td class="festival" data-label="Festival">Sortons Jouer !</td><td data-label="Lieu">Le Corum, Montpellier (34)</td><td class="distance" data-label="Distance">~3h</td><td data-label="Taille">Moyenne, gratuit, familial</td><td class="statut" data-label="Statut">Pas encore de contact. <span class="tag prospecter">À prospecter</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row14-vincent" data-person="Vincent" data-row-id="row14" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row14-florian" data-person="Florian" data-row-id="row14" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row14-camille" data-person="Camille" data-row-id="row14" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row15" data-festival="Ludinam (Besançon) — avril/mai 2027"><td data-label="Date">~Avril/mai 2027<br/><span class="d-note">(2026 : 25-26 avril ; 2027 non annoncé)</span></td><td class="festival" data-label="Festival">Ludinam</td><td data-label="Lieu">Besançon (25)</td><td class="distance" data-label="Distance">~2h</td><td data-label="Taille">Moyenne</td><td class="statut" data-label="Statut">Déjà participé en 2026. À reconfirmer pour 2027. <span class="tag attente">À reconfirmer</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row15-vincent" data-person="Vincent" data-row-id="row15" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row15-florian" data-person="Florian" data-row-id="row15" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row15-camille" data-person="Camille" data-row-id="row15" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row18" data-festival="L&#x27;Alchimie du Jeu — 7-9 mai 2027"><td data-label="Date">Ven. 7 - dim. 9 mai 2027<br/><span class="d-ok">(confirmé)</span></td><td class="festival" data-label="Festival">L&#x27;Alchimie du Jeu</td><td data-label="Lieu">MEETT — Aussonne, agglo. Toulouse (31)</td><td class="distance" data-label="Distance">~6h</td><td data-label="Taille">Moyenne, en forte croissance</td><td class="statut" data-label="Statut"><strong class="warn">Vente directe non autorisée en formule Éditeur</strong> : ventes centralisées par la boutique partenaire Le Passe-Temps. Formule Éditeur 180 € HT avant le 31 mars (220 € HT après) + 15 € HT d'inscription. Formule TAPAJ 220 € HT, jusqu'au 15 mars. Contact : relations.editeurs@alchimiedujeu.fr <span class="tag basse">Pas de vente directe</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row18-vincent" data-person="Vincent" data-row-id="row18" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row18-florian" data-person="Florian" data-row-id="row18" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row18-camille" data-person="Camille" data-row-id="row18" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row17" data-festival="OctoGônes — 14-16 mai 2027"><td data-label="Date">Ven. 14 - dim. 16 mai 2027<br/><span class="d-ok">(confirmé)</span></td><td class="festival" data-label="Festival">OctoGônes</td><td data-label="Lieu">Eurexpo, Chassieu (69)</td><td class="distance" data-label="Distance">~20-30 min</td><td data-label="Taille">Grande, en forte croissance</td><td class="statut" data-label="Statut">Très proche, mais taille à évaluer par rapport à l'objectif de vente directe. <span class="tag prospecter">À évaluer</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row17-vincent" data-person="Vincent" data-row-id="row17" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row17-florian" data-person="Florian" data-row-id="row17" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row17-camille" data-person="Camille" data-row-id="row17" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row16" data-festival="Ludilac — 20-23 mai 2027"><td data-label="Date">Jeu. 20 - dim. 23 mai 2027<br/><span class="d-ok">(confirmé)</span></td><td class="festival" data-label="Festival">Ludilac</td><td data-label="Lieu">Annecy (74) — 9 rue de la Solidarité</td><td class="distance" data-label="Distance">~1h30-2h</td><td data-label="Taille">Petite-moyenne (~2 500 visiteurs, 700 m²)</td><td class="statut" data-label="Statut">Entrée gratuite, annuel depuis 2001. Pas encore de contact. <span class="tag prospecter">À prospecter</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row16-vincent" data-person="Vincent" data-row-id="row16" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row16-florian" data-person="Florian" data-row-id="row16" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row16-camille" data-person="Camille" data-row-id="row16" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row20" data-festival="Les 24h du jeu de La Souterraine — fin mai 2027"><td data-label="Date">~Fin mai 2027<br/><span class="d-note">(2026 : 23-24 mai ; 2027 non annoncé)</span></td><td class="festival" data-label="Festival">Les 24h du jeu de La Souterraine</td><td data-label="Lieu">Le Loft, La Souterraine (23)</td><td class="distance" data-label="Distance">~4h</td><td data-label="Taille">Petite, associative (Fairy Play), gratuit</td><td class="statut" data-label="Statut">Invitation personnelle de Rémy Vancampen, qui propose l'hébergement chez lui pour le week-end. <span class="tag prospecter">À prospecter</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row20-vincent" data-person="Vincent" data-row-id="row20" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row20-florian" data-person="Florian" data-row-id="row20" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row20-camille" data-person="Camille" data-row-id="row20" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr data-row-id="row19" data-festival="FLIP — 7-18 juil. 2027"><td data-label="Date">7-18 juil. 2027<br/><span class="d-ok">(confirmé — 40e édition)</span></td><td class="festival" data-label="Festival">FLIP</td><td data-label="Lieu">Parthenay (79)</td><td class="distance" data-label="Distance">~5h</td><td data-label="Taille">Très grande (festival gratuit 12 jours)</td><td class="statut" data-label="Statut">Fait une fois, en 2026. Contact Ronan Bessemoulin (ABI Games). Borne finale de la période ; conversion en vente plus faible. <span class="tag attente">À décider</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row19-vincent" data-person="Vincent" data-row-id="row19" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row19-florian" data-person="Florian" data-row-id="row19" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row19-camille" data-person="Camille" data-row-id="row19" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr class="past-row" data-row-id="row1" data-festival="Fête L&#x27;Art du Jeu — 5 sept. 2026 (réalisé)"><td data-label="Date">Sam. 5 sept. 2026</td><td class="festival" data-label="Festival">Fête L&#x27;Art du Jeu (2e édition)</td><td data-label="Lieu">Villefranche-sur-Saône (69)</td><td class="distance" data-label="Distance">~30-45 min</td><td data-label="Taille">Petite, communauté ludique régionale</td><td class="statut" data-label="Statut">Réalisé (Florian présent) — 4 boîtes vendues en dépôt-vente via la boutique Ludik, facture envoyée. <span class="tag confirme">Réalisé — vente confirmée</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row1-vincent" data-person="Vincent" data-row-id="row1" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row1-florian" data-person="Florian" data-row-id="row1" type="checkbox" aria-label="Florian disponible" checked></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row1-camille" data-person="Camille" data-row-id="row1" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr class="past-row" data-row-id="row2" data-festival="Festival des Jeux de Vichy — Salon Pro 13-15 sept. 2026 (réalisé)"><td data-label="Date">13-15 sept. 2026<br/><span class="d-note">(Salon Pro uniquement)</span></td><td class="festival" data-label="Festival">Festival des Jeux de Vichy</td><td data-label="Lieu">Vichy (03)</td><td class="distance" data-label="Distance">~2h30-3h</td><td data-label="Taille">Moyenne-grande (11 000+ visiteurs, 700+ exposants)</td><td class="statut" data-label="Statut">Salon Pro (Florian présent les 13-14 sept.) — Prix du Public 2024 avec Tape l'étape. Pas de présence au volet grand public. Remerciements de l'organisation reçus le 24 sept. <span class="tag confirme">Réalisé</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row2-vincent" data-person="Vincent" data-row-id="row2" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row2-florian" data-person="Florian" data-row-id="row2" type="checkbox" aria-label="Florian disponible" checked></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row2-camille" data-person="Camille" data-row-id="row2" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr class="past-row" data-row-id="row3" data-festival="Oyo Game Fest — 3 oct. 2026 (réalisé)"><td data-label="Date">Sam. 3 oct. 2026</td><td class="festival" data-label="Festival">Oyo Game Fest (2e édition)</td><td data-label="Lieu">Oyonnax — Centre Culturel Aragon (01)</td><td class="distance" data-label="Distance">~1h</td><td data-label="Taille">Petite, festival local</td><td class="statut" data-label="Statut">Réalisé, Florian et Vincent présents. <span class="tag confirme">Réalisé</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row3-vincent" data-person="Vincent" data-row-id="row3" type="checkbox" aria-label="Vincent disponible" checked></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row3-florian" data-person="Florian" data-row-id="row3" type="checkbox" aria-label="Florian disponible" checked></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row3-camille" data-person="Camille" data-row-id="row3" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr class="past-row" data-row-id="row4" data-festival="Festival de Pouilley-les-Vignes — 24-25 oct. 2026"><td data-label="Date">24-25 oct. 2026</td><td class="festival" data-label="Festival">Festival de Pouilley-les-Vignes (Comt&#x27;est, 5e édition)</td><td data-label="Lieu">Pouilley-les-Vignes (25)</td><td class="distance" data-label="Distance">~2h</td><td data-label="Taille">Petite, gratuit, associatif</td><td class="statut" data-label="Statut">Vente directe possible sur place. Aucune participation trouvée dans les emails. <span class="tag gris">Passé — non fait</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row4-vincent" data-person="Vincent" data-row-id="row4" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row4-florian" data-person="Florian" data-row-id="row4" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row4-camille" data-person="Camille" data-row-id="row4" type="checkbox" aria-label="Camille disponible"></label></td></tr>
+<tr class="past-row" data-row-id="row5" data-festival="Fête vos Jeux — 7-8 nov. 2026"><td data-label="Date">7-8 nov. 2026</td><td class="festival" data-label="Festival">Fête vos Jeux (16e édition)</td><td data-label="Lieu">La Roselière, Montbéliard (25)</td><td class="distance" data-label="Distance">~2h30-3h</td><td data-label="Taille">Moyenne (~6 000 visiteurs, 250 tables)</td><td class="statut" data-label="Statut">Aucune participation trouvée dans les emails. À garder en tête pour novembre 2027 (pôle éditeurs : contact-editeurs@fete-vos-jeux.fr). <span class="tag gris">Passé — non fait</span></td><td class="avail-cell" data-label="Vincent"><label class="avail-check"><input class="avail" id="row5-vincent" data-person="Vincent" data-row-id="row5" type="checkbox" aria-label="Vincent disponible"></label></td><td class="avail-cell" data-label="Florian"><label class="avail-check"><input class="avail" id="row5-florian" data-person="Florian" data-row-id="row5" type="checkbox" aria-label="Florian disponible"></label></td><td class="avail-cell" data-label="Camille"><label class="avail-check"><input class="avail" id="row5-camille" data-person="Camille" data-row-id="row5" type="checkbox" aria-label="Camille disponible"></label></td></tr>
 </tbody>
 </table>
-</div>
-</div>
+</div></div>
 
-<h2>Hors période (pour information)</h2>
-<div class="card">
-<div class="table-scroll">
-<table class="hors-periode">
-<thead>
-<tr><th>Festival</th><th>Lieu</th><th>Raison</th></tr>
-</thead>
-<tbody>
-<tr>
-<td class="festival" data-label="Festival">Festival du Jeu de Dardilly</td>
-<td class="lieu" data-label="Lieu">Dardilly (69, ~15-20 min de Lyon)</td>
-<td class="statut" data-label="Raison">Biennal (2020, 2022, 2024, 14 mars 2026) — la prochaine édition tombe en 2028, donc après le FLIP 2027. Petite taille (~1200 visiteurs). À garder en tête pour la prochaine fois mais hors de la période demandée.</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<h2>Dotations de jeux (sans présence sur place)</h2>
+<div class="card"><div class="table-scroll"><table class="secondary"><colgroup><col style="width:20%"><col style="width:15%"><col style="width:15%"><col style="width:38%"><col style="width:12%"></colgroup><thead><tr><th>Festival</th><th>Date</th><th>Lieu</th><th>Détail</th><th>Statut</th></tr></thead><tbody><tr><td class="festival" data-label="Festival">Lislenjeux 2027</td><td data-label="Date">Sam. 20 - dim. 21 fév. 2027</td><td data-label="Lieu">L&#x27;Isle-Jourdain (32), ~6h</td><td data-label="Détail">Boîte de démo dédicacée + affiche explicative envoyées le 20 nov. et reçues ; elle rejoint ensuite la ludothèque L&#x27;En-Jeux. Sophie Pinet voit avec la boutique partenaire Pose ton pion (Montech) pour référencer le jeu. 1 400 à 1 800 visiteurs. Pas de déplacement prévu (repas et hébergement chez l&#x27;habitant offerts si besoin).</td><td data-label="Statut"><span class="tag confirme">Fait</span></td></tr><tr><td class="festival" data-label="Festival">La Nuit du Jeu (10e édition), ludothèque Dé en Bulles</td><td data-label="Date">1er week-end de fév. 2027</td><td data-label="Lieu">Bressuire (79), ~5h30</td><td data-label="Détail">Demande de don de jeux reçue le 5 nov. (festival rural, public familial). Pas de réponse trouvée dans les emails.</td><td data-label="Statut"><span class="tag attente">À répondre</span></td></tr></tbody></table></div></div>
+
+<h2>Non retenus</h2>
+<div class="card"><div class="table-scroll"><table class="secondary"><colgroup><col style="width:24%"><col style="width:18%"><col style="width:58%"></colgroup><thead><tr><th>Festival</th><th>Lieu</th><th>Raison</th></tr></thead><tbody><tr><td class="festival" data-label="Festival">Festival « Je joue en Beaujolais »</td><td data-label="Lieu">Beaujolais (69), caveau</td><td data-label="Raison">Refus de l&#x27;organisation le 12 sept. 2026 : nouvelle équipe et espace du caveau trop limité pour accueillir plus d&#x27;invités. À retenter pour une prochaine édition.</td></tr><tr><td class="festival" data-label="Festival">Festival International des Jeux de Cannes 2027</td><td data-label="Lieu">Cannes (06)</td><td data-label="Raison">ABI Games a proposé le 26 oct. de les accompagner. Décliné par Florian le 10 nov. : présence sur tout le festival trop contraignante.</td></tr></tbody></table></div></div>
+
+<h2>Hors période</h2>
+<div class="card"><div class="table-scroll"><table class="secondary"><colgroup><col style="width:24%"><col style="width:18%"><col style="width:58%"></colgroup><thead><tr><th>Festival</th><th>Lieu</th><th>Raison</th></tr></thead><tbody><tr><td class="festival" data-label="Festival">Festival du Jeu de Dardilly</td><td data-label="Lieu">Dardilly (69), ~15-20 min</td><td data-label="Raison">Biennal (dernière édition le 14 mars 2026) : prochaine édition en 2028, après le FLIP 2027. Petite taille (~1 200 visiteurs).</td></tr></tbody></table></div></div>
+
 <h2>Notes</h2>
 <ul class="notes">
-<li>Priorité recommandée : Villefranche, Oyonnax (Oyo Game Fest), Vichy (déjà engagés/confirmés) puis Montbéliard (dates confirmées, contact éditeurs identifié), Caluire-et-Cuire, Ludinam Besançon, Grenoble et Annecy (dates 2027 confirmées : 20-23 mai). Les 5 nouveaux salons de janvier-février 2027 (Dijon/Sennecey, Vienne, Chalon/Saint-Rémy, Oyonnax/Valexpo, Lyon Nord/Neuville) sont tous très proches de Lyon/Mâcon (20 min à 2h30) et à fort potentiel de vente directe malgré leur petite taille ou leur statut de 1ère édition.</li>
-<li>⚠️ Attention à ne pas confondre les deux festivals distincts à Oyonnax : Oyo Game Fest (Centre Culturel Aragon, 3 oct. 2026, 2e édition) et Salon du Jeu — Oyonnax (Valexpo, 21 fév. 2027, 2e édition, 900 visiteurs en 2025). Deux organisations différentes, deux inscriptions séparées.</li>
-<li>Les 5 nouveaux salons (Dijon, Vienne, Chalon, Oyonnax/Valexpo, Lyon Nord) semblent appartenir à un même réseau/circuit de salons locaux (dates rapprochées, formulaires Google Forms similaires pour l'inscription exposants) — pas encore de contact direct établi au-delà des formulaires fournis.</li>
-<li><strong>Alchimie du Jeu Toulouse</strong> : à reconsidérer par rapport à l'objectif de vente directe — la formule éditeur standard interdit la vente sur place (vente centralisée via la boutique partenaire Le Passe-Temps). Reste intéressant pour la visibilité/démonstration, mais ne génère pas de vente directe comme les autres festivals de la liste. Coût : ~195-235 € TTC selon la formule et la date de paiement, plus fourniture de boîtes de jeux.</li>
-<li>Pouilley-les-Vignes : peu orienté vente directe (festival gratuit, demande de donation uniquement), priorité basse.</li>
-<li>OctoGônes (Chassieu) : proximité maximale avec Lyon, mais devenu un très gros festival (comparable au FLIP en dynamique) — à évaluer si l'objectif reste la vente directe plutôt que la visibilité de masse.</li>
-<li>Dates 2027 de Ludinam, Alchimie du Jeu, Place aux Jeux, Temps des Chimères, Sortons Jouer et Caluire non encore officiellement annoncées au 12/08/2026 — à vérifier en fin d'année 2026 / début 2027. Les dates 2027 de Fête vos Jeux (Montbéliard, 7-8 nov. 2026), de Ludilac (Annecy, 20-23 mai 2027) et des 5 nouveaux salons de janvier-février 2027 sont en revanche déjà confirmées par leurs organisateurs.</li>
-<li>Fête vos Jeux (Montbéliard) : conditions et tarifs d'exposition non détaillés en ligne, à demander directement au pôle éditeurs.</li>
-<li>FIJ Cannes retiré de la sélection : taille jugée trop proche du FLIP par rapport à l'objectif de vente directe.</li>
-<li>La Tour-de-Peilz (Suisse) et Brussels Games Festival (Belgique) retirés : sélection recentrée sur la France.</li>
-<li>Festival A L'ASSO 5 (Le Nain Geaune, Landes) retiré de la sélection.</li>
+<li>Prochaines décisions : confirmer Caluire-et-Cuire (23-24 janv., à 15 min de Lyon, plus de tables auteurs cette année), répondre aux 24h du Jeu de Montseveroux (13-14 fév.) et s&#x27;inscrire à Valence Joue (13-14 mars). Les trois autorisent la vente directe et sont à moins de 1h15 de Lyon.</li><li>Janvier-mars 2027 est la période la plus dense : 9 festivals proches de Lyon/Mâcon entre le 17 janv. et le 14 mars, presque tous avec vente directe. C&#x27;est là que l&#x27;équipe peut vendre le plus pour le moins de route.</li><li>⚠️ Week-end du 13-14 fév. 2027 : les 24h du Jeu de Montseveroux (samedi et dimanche, gratuit) et Geek Collector à Chalon-sur-Saône (dimanche 14, stand payant à partir de 60 €). Une solution : Montseveroux le samedi, Chalon le dimanche, ou se répartir entre les deux.</li><li>⚠️ Le week-end du 13-14 mars 2027 tombe sur deux festivals : Place aux Jeux à Grenoble (Halle Clémenceau) et Valence Joue. Valence a l&#x27;avantage d&#x27;être confirmé côté exposants (stand gratuit, vente directe) ; Grenoble reste à contacter. L&#x27;équipe peut aussi se répartir entre les deux.</li><li>Deux festivals portent le nom « 24h du jeu » : celui de Montseveroux (Isère, février, Cercle du Meeple Bleu) et celui de La Souterraine (Creuse, fin mai, Fairy Play). Ce sont deux événements distincts.</li><li>Deux festivals distincts à Oyonnax : l&#x27;Oyo Game Fest (Centre Culturel Aragon, octobre) et le Salon du Jeu — Oyonnax (Valexpo, 21 fév. 2027). Deux organisations, deux inscriptions.</li><li>Mai 2027 est chargé : Alchimie du Jeu (7-9), OctoGônes (14-16), Ludilac (20-23) et La Souterraine (fin mai). Il faudra choisir.</li><li>Alchimie du Jeu (Toulouse) : la formule éditeur interdit la vente sur place. Intéressant pour la visibilité, pas pour la vente directe.</li><li>Dates 2027 toujours non annoncées au 27/11/2026 : Ludinam, La Souterraine, et les dates précises de Sortons Jouer (avril, au Corum).</li><li>Dates 2027 confirmées depuis la dernière mise à jour : Caluire-et-Cuire (23-24 janv.), Place aux Jeux (8-14 mars), Le Temps des Chimères (2-4 avril), OctoGônes (14-16 mai, Eurexpo) et FLIP (7-18 juillet, 40e édition).</li><li>Retirés de la sélection à la demande de l&#x27;équipe : FIJ Cannes (trop proche du FLIP en taille), festivals hors France (La Tour-de-Peilz, Brussels Games Festival), Festival A L&#x27;ASSO 5 (Le Nain Geaune).</li>
 </ul>
+
 <h2>Sources</h2>
 <ul class="sources">
-<li>Emails contact@tapeletape.com (Gmail) : boutique-ludik.fr (L'Art du Jeu), billetweb.fr / rb@abigames.fr (Vichy 2026), pierre.leleu@oyonnax.fr (Oyo Game Fest), xavier.dodane.xd@hotmail.fr (Pouilley-les-Vignes), collectif-ludique-bisontin.fr (Ludinam)</li>
-<li>festivaldesjeuxvichy.fr, jeux-festival.com (FLIP), gusandco.net (calendrier 2026), placeauxjeux-grenoble.org / placegrenet.fr (Place aux Jeux Grenoble), subverti.com/fr/maps/festivals/ludilac-annecy/ (Ludilac Annecy), letempsdeschimeres.com (Le Puy-en-Velay), fete-vos-jeux.com/infos-pratiques/ (Fête vos Jeux Montbéliard), ville-caluire.fr / grainsdesel.com (Caluire-et-Cuire), subverti.com (Dardilly)</li>
-<li>Document « Modalités de participation 2026 » fourni par l'utilisateur (Association Alchimie du Jeu) pour les tarifs et conditions de vente à Toulouse</li>
-<li>Informations fournies directement par l'utilisateur pour les 5 salons de janvier-février 2027 (Dijon/Sennecey, Vienne, Chalon/Saint-Rémy, Oyonnax/Valexpo, Lyon Nord/Neuville), y compris les liens Google Forms d'inscription exposants</li>
+<li>Emails contact@tapeletape.com / tapeletape@gmail.com : boutique Ludik (Villefranche), Vichy Destinations, Oyonnax, Pouilley-les-Vignes, Ludinam, Les Jeux de la Saint Jean (Beaujolais), Valence Joue (16 oct.), Dé en Bulles (5 nov.), Lislenjeux (15-26 nov.), ABI Games (Cannes 2027, 26 oct.-10 nov.).</li><li>Invitation des 24h du Jeu de Montseveroux (Cercle du Meeple Bleu) et invitation de Rémy Vancampen (La Souterraine) transmises par Florian.</li><li>Web : octogones.org/infos-pratiques et subverti.com (OctoGônes 2027), abcsalles.com (FLIP 2027), lepuyenvelay-tourisme.fr (Temps des Chimères 2027), jds.fr (Sortons Jouer 2027, Alchimie du Jeu 2027), placeauxjeux-grenoble.org, macommune.info (Ludinam), subverti.com (Ludilac, La Souterraine, Dardilly), fete-vos-jeux.com, festivaldesjeuxvichy.fr.</li><li>Document « Modalités de participation 2026 » de l&#x27;Alchimie du Jeu (tarifs et conditions de vente). Formulaires Google Forms des 5 salons de janvier-février 2027 transmis par Florian.</li>
 </ul>
 </main>
-
+<footer class="wrap">Document de travail — Tape l'étape · Dernière mise à jour : 27 novembre 2026</footer>
 <script>
-document.getElementById('save-avail-btn').addEventListener('click', function () {
-  var checked = document.querySelectorAll('.avail:checked');
+(function () {
+  var btn = document.getElementById('save-avail-btn');
+  var copyBtn = document.getElementById('copy-recap-btn');
+  var recapWrap = document.getElementById('recap');
+  var recapText = document.getElementById('recap-text');
   var statusEl = document.getElementById('save-status');
+  var ADDRESS = 'contact@tapeletape.com';
 
-  if (checked.length === 0) {
-    statusEl.textContent = "Aucune disponibilité cochée pour le moment.";
-    return;
+  function buildRecap() {
+    var checked = document.querySelectorAll('.avail:checked');
+    if (checked.length === 0) return null;
+    var byPerson = {};
+    checked.forEach(function (cb) {
+      var person = cb.getAttribute('data-person');
+      var row = document.querySelector('tr[data-row-id="' + cb.getAttribute('data-row-id') + '"]');
+      var festival = row ? row.getAttribute('data-festival') : cb.getAttribute('data-row-id');
+      (byPerson[person] = byPerson[person] || []).push(festival);
+    });
+    var lines = ["Récapitulatif des disponibilités — Programmation festivals Tape l'étape", ""];
+    Object.keys(byPerson).forEach(function (p) {
+      lines.push(p + " :");
+      byPerson[p].forEach(function (f) { lines.push("  - " + f); });
+      lines.push("");
+    });
+    return lines.join("\n");
   }
 
-  var byPerson = {};
-  checked.forEach(function (cb) {
-    var person = cb.getAttribute('data-person');
-    var rowId = cb.getAttribute('data-row-id');
-    var row = document.querySelector('tr[data-row-id="' + rowId + '"]');
-    var festival = row ? row.getAttribute('data-festival') : rowId;
-    if (!byPerson[person]) byPerson[person] = [];
-    byPerson[person].push(festival);
+  btn.addEventListener('click', function () {
+    var body = buildRecap();
+    if (!body) { statusEl.textContent = "Aucune disponibilité cochée pour le moment."; recapWrap.hidden = true; return; }
+    recapText.value = body;
+    recapWrap.hidden = false;
+    statusEl.textContent = "Récapitulatif prêt ci-dessus. Si votre messagerie ne s'ouvre pas, copiez-le et envoyez-le à " + ADDRESS + ".";
+    try {
+      window.location.href = "mailto:" + ADDRESS + "?subject=" + encodeURIComponent("Disponibilités festivals Tape l'étape") + "&body=" + encodeURIComponent(body);
+    } catch (e) {}
   });
 
-  var lines = ["Récapitulatif des disponibilités — Programmation festivals Tape l'étape", ""];
-  Object.keys(byPerson).forEach(function (person) {
-    lines.push(person + " :");
-    byPerson[person].forEach(function (f) { lines.push("  - " + f); });
-    lines.push("");
+  copyBtn.addEventListener('click', function () {
+    var text = recapText.value;
+    function fallback() { recapText.focus(); recapText.select(); statusEl.textContent = "Texte sélectionné : copiez-le avec Ctrl+C / Cmd+C."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { statusEl.textContent = "Récapitulatif copié."; }, fallback);
+    } else { fallback(); }
   });
-  var body = lines.join("\n");
-  var subject = "Disponibilités festivals Tape l'étape";
-  var mailto = "mailto:contact@tapeletape.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-
-  window.location.href = mailto;
-  statusEl.textContent = "Récapitulatif prêt — votre client mail devrait s'ouvrir avec les disponibilités cochées.";
-});
+})();
 </script>
-
-<footer>
-  Document de travail — Tape l'étape · Dernière mise à jour : 12 août 2026
-</footer>
 </body>
 </html>
